@@ -1,0 +1,9 @@
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { supabase } from '@/integrations/supabase/client';
+import { pageHead } from '@/lib/operations-query';
+import { Button } from '@/components/ui/button';
+import { TextField } from '@/components/operations/shared';
+import { errMsg } from '@/lib/format';
+export const Route=createFileRoute('/reset-password')({head:()=>pageHead('Reset password'),component:Reset});
+function Reset(){const [valid,setValid]=useState(false);const [password,setPassword]=useState('');const [confirm,setConfirm]=useState('');const [message,setMessage]=useState('');const [busy,setBusy]=useState(false);useEffect(()=>{const recovery=new URLSearchParams(window.location.hash.slice(1)).get('type')==='recovery';if(recovery)supabase.auth.getUser().then(({data})=>setValid(!!data.user));},[]);return <main className="mx-auto grid min-h-screen max-w-sm content-center gap-6 px-5"><h1 className="text-3xl font-bold">Set a new password</h1>{valid?<form className="grid gap-5" onSubmit={async e=>{e.preventDefault();if(password.length<8 || password!==confirm){setMessage('Passwords must match and contain at least 8 characters.');return;}setBusy(true);const r=await supabase.auth.updateUser({password});setBusy(false);setMessage(r.error?errMsg(r.error):'Password updated. You can now sign in.');}}><TextField label="New password" type="password" value={password} onChange={setPassword} required/><TextField label="Confirm password" type="password" value={confirm} onChange={setConfirm} required/><Button disabled={busy}>Update password</Button></form>:<p className="text-sm text-muted-foreground">Open the recovery link from your email to reset your password.</p>}{message&&<p role="status">{message}</p>}<Button variant="outline" asChild><Link to="/auth">Back to sign in</Link></Button></main>;}

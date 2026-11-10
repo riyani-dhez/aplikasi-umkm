@@ -16,7 +16,10 @@ export type Database = {
     Tables: {
       approval_requests: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           created_at: string
+          created_by: string | null
           decided_at: string | null
           decided_by: string | null
           id: string
@@ -27,9 +30,14 @@ export type Database = {
           requested_by: string | null
           status: string
           tenant_id: string
+          updated_at: string
+          updated_by: string | null
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
+          created_by?: string | null
           decided_at?: string | null
           decided_by?: string | null
           id?: string
@@ -40,9 +48,14 @@ export type Database = {
           requested_by?: string | null
           status?: string
           tenant_id: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
+          created_by?: string | null
           decided_at?: string | null
           decided_by?: string | null
           id?: string
@@ -53,6 +66,8 @@ export type Database = {
           requested_by?: string | null
           status?: string
           tenant_id?: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: [
           {
@@ -195,6 +210,8 @@ export type Database = {
       cash_transactions: {
         Row: {
           amount: number
+          approved_at: string | null
+          approved_by: string | null
           cash_account_id: string
           category: string
           created_at: string
@@ -206,9 +223,13 @@ export type Database = {
           tenant_id: string
           txn_date: string
           txn_type: string
+          updated_at: string
+          updated_by: string | null
         }
         Insert: {
           amount: number
+          approved_at?: string | null
+          approved_by?: string | null
           cash_account_id: string
           category?: string
           created_at?: string
@@ -220,9 +241,13 @@ export type Database = {
           tenant_id: string
           txn_date?: string
           txn_type: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Update: {
           amount?: number
+          approved_at?: string | null
+          approved_by?: string | null
           cash_account_id?: string
           category?: string
           created_at?: string
@@ -234,6 +259,8 @@ export type Database = {
           tenant_id?: string
           txn_date?: string
           txn_type?: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: [
           {
@@ -439,6 +466,10 @@ export type Database = {
       }
       goods_receipt_items: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
           gr_id: string
           id: string
           po_item_id: string
@@ -446,8 +477,14 @@ export type Database = {
           quantity: number
           tenant_id: string
           unit_cost: number
+          updated_at: string
+          updated_by: string | null
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
           gr_id: string
           id?: string
           po_item_id: string
@@ -455,8 +492,14 @@ export type Database = {
           quantity: number
           tenant_id: string
           unit_cost?: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
           gr_id?: string
           id?: string
           po_item_id?: string
@@ -464,6 +507,8 @@ export type Database = {
           quantity?: number
           tenant_id?: string
           unit_cost?: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: [
           {
@@ -498,6 +543,8 @@ export type Database = {
       }
       goods_receipts: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           created_at: string
           created_by: string | null
           gr_number: string
@@ -506,9 +553,13 @@ export type Database = {
           po_id: string
           received_date: string
           tenant_id: string
+          updated_at: string
+          updated_by: string | null
           warehouse_id: string
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
           created_by?: string | null
           gr_number: string
@@ -517,9 +568,13 @@ export type Database = {
           po_id: string
           received_date?: string
           tenant_id: string
+          updated_at?: string
+          updated_by?: string | null
           warehouse_id: string
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
           created_by?: string | null
           gr_number?: string
@@ -528,6 +583,8 @@ export type Database = {
           po_id?: string
           received_date?: string
           tenant_id?: string
+          updated_at?: string
+          updated_by?: string | null
           warehouse_id?: string
         }
         Relationships: [
@@ -556,6 +613,8 @@ export type Database = {
       }
       journal_entries: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           created_at: string
           created_by: string | null
           description: string | null
@@ -566,8 +625,12 @@ export type Database = {
           reference_type: string | null
           status: string
           tenant_id: string
+          updated_at: string
+          updated_by: string | null
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
@@ -578,8 +641,12 @@ export type Database = {
           reference_type?: string | null
           status?: string
           tenant_id: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
           created_by?: string | null
           description?: string | null
@@ -590,6 +657,8 @@ export type Database = {
           reference_type?: string | null
           status?: string
           tenant_id?: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: [
           {
@@ -604,30 +673,48 @@ export type Database = {
       journal_lines: {
         Row: {
           account_id: string
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
           credit: number
           debit: number
           entry_id: string
           id: string
           memo: string | null
           tenant_id: string
+          updated_at: string
+          updated_by: string | null
         }
         Insert: {
           account_id: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
           credit?: number
           debit?: number
           entry_id: string
           id?: string
           memo?: string | null
           tenant_id: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Update: {
           account_id?: string
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
           credit?: number
           debit?: number
           entry_id?: string
           id?: string
           memo?: string | null
           tenant_id?: string
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: [
           {
@@ -837,6 +924,10 @@ export type Database = {
       }
       purchase_order_items: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
+          created_at: string
+          created_by: string | null
           id: string
           po_id: string
           product_id: string
@@ -844,8 +935,14 @@ export type Database = {
           received_qty: number
           tenant_id: string
           unit_cost: number
+          updated_at: string
+          updated_by: string | null
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
           id?: string
           po_id: string
           product_id: string
@@ -853,8 +950,14 @@ export type Database = {
           received_qty?: number
           tenant_id: string
           unit_cost?: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          created_at?: string
+          created_by?: string | null
           id?: string
           po_id?: string
           product_id?: string
@@ -862,6 +965,8 @@ export type Database = {
           received_qty?: number
           tenant_id?: string
           unit_cost?: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: [
           {
@@ -902,6 +1007,8 @@ export type Database = {
           supplier_id: string
           tenant_id: string
           total: number
+          updated_at: string
+          updated_by: string | null
           warehouse_id: string
         }
         Insert: {
@@ -918,6 +1025,8 @@ export type Database = {
           supplier_id: string
           tenant_id: string
           total?: number
+          updated_at?: string
+          updated_by?: string | null
           warehouse_id: string
         }
         Update: {
@@ -934,6 +1043,8 @@ export type Database = {
           supplier_id?: string
           tenant_id?: string
           total?: number
+          updated_at?: string
+          updated_by?: string | null
           warehouse_id?: string
         }
         Relationships: [
@@ -1044,7 +1155,11 @@ export type Database = {
       }
       sale_items: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           cost_price: number
+          created_at: string
+          created_by: string | null
           discount: number
           id: string
           line_total: number
@@ -1054,9 +1169,15 @@ export type Database = {
           sale_id: string
           tenant_id: string
           unit_price: number
+          updated_at: string
+          updated_by: string | null
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           cost_price?: number
+          created_at?: string
+          created_by?: string | null
           discount?: number
           id?: string
           line_total: number
@@ -1066,9 +1187,15 @@ export type Database = {
           sale_id: string
           tenant_id: string
           unit_price: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           cost_price?: number
+          created_at?: string
+          created_by?: string | null
           discount?: number
           id?: string
           line_total?: number
@@ -1078,6 +1205,8 @@ export type Database = {
           sale_id?: string
           tenant_id?: string
           unit_price?: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: [
           {
@@ -1106,6 +1235,8 @@ export type Database = {
       sales: {
         Row: {
           amount_paid: number
+          approved_at: string | null
+          approved_by: string | null
           cash_account_id: string | null
           change_amount: number
           cost_total: number
@@ -1124,10 +1255,14 @@ export type Database = {
           tax_rate: number
           tenant_id: string
           total: number
+          updated_at: string
+          updated_by: string | null
           warehouse_id: string
         }
         Insert: {
           amount_paid?: number
+          approved_at?: string | null
+          approved_by?: string | null
           cash_account_id?: string | null
           change_amount?: number
           cost_total?: number
@@ -1146,10 +1281,14 @@ export type Database = {
           tax_rate?: number
           tenant_id: string
           total?: number
+          updated_at?: string
+          updated_by?: string | null
           warehouse_id: string
         }
         Update: {
           amount_paid?: number
+          approved_at?: string | null
+          approved_by?: string | null
           cash_account_id?: string | null
           change_amount?: number
           cost_total?: number
@@ -1168,6 +1307,8 @@ export type Database = {
           tax_rate?: number
           tenant_id?: string
           total?: number
+          updated_at?: string
+          updated_by?: string | null
           warehouse_id?: string
         }
         Relationships: [
@@ -1203,6 +1344,8 @@ export type Database = {
       }
       stock_movements: {
         Row: {
+          approved_at: string | null
+          approved_by: string | null
           created_at: string
           created_by: string | null
           id: string
@@ -1214,9 +1357,13 @@ export type Database = {
           reference_type: string | null
           tenant_id: string
           unit_cost: number | null
+          updated_at: string
+          updated_by: string | null
           warehouse_id: string
         }
         Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -1228,9 +1375,13 @@ export type Database = {
           reference_type?: string | null
           tenant_id: string
           unit_cost?: number | null
+          updated_at?: string
+          updated_by?: string | null
           warehouse_id: string
         }
         Update: {
+          approved_at?: string | null
+          approved_by?: string | null
           created_at?: string
           created_by?: string | null
           id?: string
@@ -1242,6 +1393,8 @@ export type Database = {
           reference_type?: string | null
           tenant_id?: string
           unit_cost?: number | null
+          updated_at?: string
+          updated_by?: string | null
           warehouse_id?: string
         }
         Relationships: [
@@ -1353,23 +1506,38 @@ export type Database = {
       }
       user_roles: {
         Row: {
+          branch: string | null
           created_at: string
+          department: string | null
+          employee_id: string | null
           id: string
+          position: string | null
           role: Database["public"]["Enums"]["app_role"]
+          status: string
           tenant_id: string
           user_id: string
         }
         Insert: {
+          branch?: string | null
           created_at?: string
+          department?: string | null
+          employee_id?: string | null
           id?: string
+          position?: string | null
           role: Database["public"]["Enums"]["app_role"]
+          status?: string
           tenant_id: string
           user_id: string
         }
         Update: {
+          branch?: string | null
           created_at?: string
+          department?: string | null
+          employee_id?: string | null
           id?: string
+          position?: string | null
           role?: Database["public"]["Enums"]["app_role"]
+          status?: string
           tenant_id?: string
           user_id?: string
         }
@@ -1523,6 +1691,10 @@ export type Database = {
         Args: { _tenant: string; _user: string }
         Returns: undefined
       }
+      set_member_details: {
+        Args: { _details: Json; _tenant: string; _user: string }
+        Returns: undefined
+      }
       set_member_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1540,6 +1712,7 @@ export type Database = {
         | "warehouse"
         | "accountant"
         | "auditor"
+        | "sales"
       business_type: "trading" | "manufacturing" | "service" | "project"
     }
     CompositeTypes: {
@@ -1675,6 +1848,7 @@ export const Constants = {
         "warehouse",
         "accountant",
         "auditor",
+        "sales",
       ],
       business_type: ["trading", "manufacturing", "service", "project"],
     },
