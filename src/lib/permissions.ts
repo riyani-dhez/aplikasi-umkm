@@ -1,6 +1,6 @@
-export type AppRole = "owner" | "manager" | "cashier" | "warehouse" | "accountant" | "auditor";
+export type AppRole = "owner" | "manager" | "cashier" | "warehouse" | "accountant" | "sales" | "auditor";
 
-export const ROLES: AppRole[] = ["owner", "manager", "cashier", "warehouse", "accountant", "auditor"];
+export const ROLES: AppRole[] = ["owner", "manager", "cashier", "warehouse", "accountant", "sales", "auditor"];
 
 export const ROLE_LABEL: Record<AppRole, string> = {
   owner: "Owner",
@@ -8,6 +8,7 @@ export const ROLE_LABEL: Record<AppRole, string> = {
   cashier: "Cashier",
   warehouse: "Warehouse Staff",
   accountant: "Accountant",
+  sales: "Sales",
   auditor: "Auditor",
 };
 

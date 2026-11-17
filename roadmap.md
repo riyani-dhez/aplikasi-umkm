@@ -8,3 +8,5 @@
 - [ ] Purchase orders, approvals, and goods receipt
 - [ ] Team roles and audit trail
 - [ ] Verify working flows and save changes
+# Current request
+- [ ] Fix build errors and verify the existing pages
